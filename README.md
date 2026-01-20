@@ -2,6 +2,17 @@
 
 React + TypeScript + Redux project with SCSS
 
+## ⚠️ Important: Coding Standards
+
+**Before starting any work, please read [CODING_STANDARDS.md](./CODING_STANDARDS.md)**
+
+This project follows strict coding standards:
+- **Redux is MANDATORY** for all state management
+- **All APIs** must go through `services/api.ts`
+- **Always use Skeleton loading** for async operations
+- Code must be minimal, optimized, and professional
+- Components and functions must be reusable
+
 ## Project Structure
 
 ```

@@ -1,0 +1,64 @@
+# DIKSHA COURSES - Cursor AI Rules
+
+When working on this project, ALWAYS follow these rules:
+
+## Core Rules
+
+1. **REDUX IS MANDATORY** - Always use Redux for state management. Never use useState for shared data. Use local state (useState) ONLY for UI-only state like modal open/close.
+
+2. **API Management** - ALL API calls must go through `src/services/api.ts`. Never make direct API calls in components or redux slices.
+
+3. **Skeleton Loading** - ALWAYS use the reusable Skeleton component from `@components/Skeleton` for loading states. Never show blank screens.
+
+4. **Code Quality**:
+   - Code should be minimal and optimized
+   - Code should be professional
+   - Functions and components should be reusable
+
+5. **Code Organization**:
+   - Keep components in `src/components/`
+   - Keep pages in `src/pages/`
+   - Keep Redux slices in `src/store/slices/`
+   - Keep all APIs in `src/services/api.ts`
+
+## When Creating Components
+
+- Always create reusable components when possible
+- Use TypeScript with proper types
+- Include SCSS file for styling
+- Use Material Icons from @mui/icons-material
+
+## When Working with Redux
+
+- Always use `useAppDispatch` and `useAppSelector` from `@store/hooks`
+- Create async thunks for API calls
+- Track loading and error states in Redux
+- Never fetch data directly in components
+
+## When Working with APIs
+
+- Add all new API endpoints to `src/services/api.ts`
+- Use the httpClient from `src/services/httpClient.ts`
+- Always handle errors properly
+- Use TypeScript types for request/response
+
+## When Handling Loading States
+
+- Always show Skeleton component during loading
+- Match skeleton shape to actual content
+- Use loading state from Redux, not local state
+
+## File Structure
+
+```
+src/
+├── components/     # Reusable UI components
+├── pages/         # Page components
+├── store/         # Redux store and slices
+├── services/      # API services (ALL APIs in api.ts)
+├── hooks/         # Custom hooks
+├── utils/         # Utility functions
+└── types/         # TypeScript types
+```
+
+Refer to CODING_STANDARDS.md for detailed guidelines.
