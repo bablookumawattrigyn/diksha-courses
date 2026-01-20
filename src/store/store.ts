@@ -1,8 +1,9 @@
 import { configureStore } from '@reduxjs/toolkit';
+import leaderboardReducer from './slices/leaderboardSlice';
 
 export const store = configureStore({
   reducer: {
-    // Add reducers here when ready
+    leaderboard: leaderboardReducer,
   },
 });
 
