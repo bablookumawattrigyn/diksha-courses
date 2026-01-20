@@ -1,0 +1,64 @@
+.skeleton {
+  display: inline-block;
+  background-color: #e0e0e0;
+  position: relative;
+  overflow: hidden;
+
+  &--text {
+    border-radius: 4px;
+  }
+
+  &--circular {
+    border-radius: 50%;
+  }
+
+  &--rectangular {
+    border-radius: 0;
+  }
+
+  &--rounded {
+    border-radius: 8px;
+  }
+
+  &--pulse {
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+  }
+
+  &--wave {
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.6),
+        transparent
+      );
+      animation: skeleton-wave 1.6s infinite;
+    }
+  }
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes skeleton-wave {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
