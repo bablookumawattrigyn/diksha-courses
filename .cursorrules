@@ -14,6 +14,8 @@ When working on this project, ALWAYS follow these rules:
    - Code should be minimal and optimized
    - Code should be professional
    - Functions and components should be reusable
+   - Remove any unused variables - if a variable is defined but never used, it must be removed
+   - **ZERO TOLERANCE FOR WARNINGS/ERRORS** - There must not be any warnings or errors during build or compile. All ESLint warnings, TypeScript errors, and compilation errors must be fixed immediately
 
 5. **Code Organization**:
    - Keep components in `src/components/`

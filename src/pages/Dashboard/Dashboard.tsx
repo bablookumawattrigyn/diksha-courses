@@ -3,9 +3,6 @@ import Leaderboard from './Leaderboard';
 import './Dashboard.scss';
 
 const Dashboard: React.FC = () => {
-    // TODO: Get token from auth context/Redux
-    const token = localStorage.getItem('authToken') || '';
-
     // TODO: Get courses from Redux/API
     const courses = [
         { id: 'overall', name: 'Overall' },

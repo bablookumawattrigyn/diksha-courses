@@ -1,10 +1,8 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import DashboardIcon from '@mui/icons-material/Dashboard';
-import PersonIcon from '@mui/icons-material/Person';
 import AssignmentIcon from '@mui/icons-material/Assignment';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
-import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import './Sidebar.scss';
 
 interface NavItem {

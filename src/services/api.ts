@@ -3,7 +3,7 @@
  * Follow CODING_STANDARDS.md for API management
  */
 import { httpClient } from './httpClient';
-import { LeaderboardApiResponse, LeaderboardCourse } from '../types/leaderboard';
+import { LeaderboardApiResponse } from '../types/leaderboard';
 
 export const leaderboardAPI = {
   /**

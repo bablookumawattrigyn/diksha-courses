@@ -1,7 +1,5 @@
 import React from 'react';
-import { useAppSelector } from '../../../../store/hooks';
 import CloseIcon from '@mui/icons-material/Close';
-import Skeleton from '../../../../components/Skeleton';
 import './ScoreGroupPopup.scss';
 
 interface ScoreGroupPopupProps {
@@ -9,7 +7,7 @@ interface ScoreGroupPopupProps {
   selectedCourse: { id: string | number; name: string } | null;
 }
 
-const ScoreGroupPopup: React.FC<ScoreGroupPopupProps> = ({ token, selectedCourse }) => {
+const ScoreGroupPopup: React.FC<ScoreGroupPopupProps> = () => {
   // This would be managed by Redux state - for now, simplified
   const [isOpen, setIsOpen] = React.useState(false);
 

@@ -10,10 +10,9 @@ import './Header.scss';
 
 interface HeaderProps {
   onToggleSidebar?: () => void;
-  sidebarCollapsed?: boolean;
 }
 
-const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarCollapsed = false }) => {
+const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
   const navigate = useNavigate();
   const [showUserMenu, setShowUserMenu] = useState(false);
 

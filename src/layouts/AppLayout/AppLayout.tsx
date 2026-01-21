@@ -15,7 +15,7 @@ const AppLayout: React.FC = () => {
     <div className="app-layout">
       {!sidebarCollapsed && <Sidebar />}
       <div className={`app-layout__main ${sidebarCollapsed ? 'app-layout__main--collapsed' : ''}`}>
-        <Header onToggleSidebar={handleToggleSidebar} sidebarCollapsed={sidebarCollapsed} />
+        <Header onToggleSidebar={handleToggleSidebar} />
         <main className="app-layout__content">
           <Outlet />
         </main>

@@ -6,16 +6,12 @@ import './LeaderboardList.scss';
 
 interface LeaderboardListProps {
   participants: LeaderboardParticipant[];
-  scoreGroups: Record<number, LeaderboardParticipant[]>;
-  allParticipants: LeaderboardParticipant[];
   token: string;
   selectedCourse: LeaderboardCourse | null;
 }
 
 const LeaderboardList: React.FC<LeaderboardListProps> = ({
   participants,
-  scoreGroups,
-  allParticipants,
   token,
   selectedCourse,
 }) => {
@@ -50,7 +46,6 @@ const LeaderboardList: React.FC<LeaderboardListProps> = ({
   return (
     <div className="leaderboard-list">
       {participants.map((participant, index) => {
-        const isCurrentUser = participant.is_user === true;
         const displayRank = participant.displayRank !== undefined
           ? String(participant.displayRank)
           : String(participant.rank || index + 4);
@@ -60,7 +55,7 @@ const LeaderboardList: React.FC<LeaderboardListProps> = ({
           <div
             key={participant.id || index}
             className={`leaderboard-list__item ${
-              isCurrentUser ? 'leaderboard-list__item--highlighted' : ''
+              participant.is_user === true ? 'leaderboard-list__item--highlighted' : ''
             }`}
           >
             <div className="leaderboard-list__rank">{displayRank.padStart(2, '0')}</div>

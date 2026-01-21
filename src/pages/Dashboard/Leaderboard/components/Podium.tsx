@@ -6,26 +6,16 @@ import './Podium.scss';
 
 interface PodiumProps {
   topThree: LeaderboardParticipant[];
-  scoreGroups: Record<number, LeaderboardParticipant[]>;
-  allParticipants: LeaderboardParticipant[];
   token: string;
   selectedCourse: LeaderboardCourse | null;
 }
 
 const Podium: React.FC<PodiumProps> = ({
   topThree,
-  scoreGroups,
-  allParticipants,
   token,
   selectedCourse,
 }) => {
   const dispatch = useAppDispatch();
-  const [popupState, setPopupState] = React.useState({
-    isOpen: false,
-    score: 0,
-    rank: 1,
-    actualRank: 1,
-  });
 
   const first = topThree[0] || null;
   const second = topThree[1] || null;
@@ -36,8 +26,6 @@ const Podium: React.FC<PodiumProps> = ({
   };
 
   const handleBadgeClick = async (score: number, displayRank: number, actualRank: number) => {
-    setPopupState({ isOpen: true, score, rank: displayRank, actualRank });
-    
     if (token && actualRank) {
       dispatch(
         fetchMoreStudents({

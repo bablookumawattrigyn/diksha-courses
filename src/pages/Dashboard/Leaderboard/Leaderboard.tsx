@@ -16,20 +16,16 @@ import './Leaderboard.scss';
 interface LeaderboardProps {
   token: string;
   courses?: Array<{ id: string | number; name: string }>;
-  apiBaseUrl?: string;
 }
 
 const Leaderboard: React.FC<LeaderboardProps> = ({
   token,
   courses = [],
-  apiBaseUrl,
 }) => {
   const dispatch = useAppDispatch();
   const {
-    participants,
     topThree,
     remainingParticipants,
-    scoreGroups,
     selectedCourse,
     loading,
     error,
@@ -97,8 +93,6 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
         {!loading && !error && (
           <Podium
             topThree={topThree}
-            scoreGroups={scoreGroups}
-            allParticipants={participants}
             token={token}
             selectedCourse={selectedCourse}
           />
@@ -107,8 +101,6 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
       {!loading && !error && (
         <LeaderboardList
           participants={remainingParticipants}
-          scoreGroups={scoreGroups}
-          allParticipants={participants}
           token={token}
           selectedCourse={selectedCourse}
         />
