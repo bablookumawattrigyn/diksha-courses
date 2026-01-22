@@ -26,6 +26,7 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
   const {
     topThree,
     remainingParticipants,
+    scoreGroups,
     selectedCourse,
     loading,
     error,
@@ -95,6 +96,7 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
             topThree={topThree}
             token={token}
             selectedCourse={selectedCourse}
+            scoreGroups={scoreGroups}
           />
         )}
       </div>
