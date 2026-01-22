@@ -6,7 +6,7 @@ const Dashboard: React.FC = () => {
     // TODO: Get courses from Redux/API
     const courses = [
         { id: 'overall', name: 'Overall' },
-        { id: '811', name: 'English' },
+        { id: '612', name: 'English' },
         // Add more courses as needed
     ];
 

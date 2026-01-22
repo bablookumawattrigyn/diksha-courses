@@ -1,7 +1,5 @@
 import React from 'react';
 import { LeaderboardParticipant, LeaderboardCourse } from '../../../../types/leaderboard';
-import { useAppDispatch } from '../../../../store/hooks';
-import { fetchMoreStudents } from '../../../../store/slices/leaderboardSlice';
 import firstPodiumSvg from '../../../../assets/images/1st_Podium.svg';
 import secondPodiumSvg from '../../../../assets/images/2nd_Podium.svg';
 import thirdPodiumSvg from '../../../../assets/images/3rd_Podium.svg';
@@ -12,18 +10,15 @@ import './Podium.scss';
 
 interface PodiumProps {
   topThree: LeaderboardParticipant[];
-  token: string;
-  selectedCourse: LeaderboardCourse | null;
   scoreGroups: Record<number, LeaderboardParticipant[]>;
+  onBadgeClick?: (score: number, displayRank: number, actualRank: number) => void;
 }
 
 const Podium: React.FC<PodiumProps> = ({
   topThree,
-  token,
-  selectedCourse,
   scoreGroups = {},
+  onBadgeClick,
 }) => {
-  const dispatch = useAppDispatch();
 
   // Always show all three podium positions, even if empty
   // Get first 3 participants by display rank (positions 1, 2, 3)
@@ -42,19 +37,6 @@ const Podium: React.FC<PodiumProps> = ({
     return group.find(p => p.id !== currentParticipant.id) || group[1] || null;
   };
 
-  const handleBadgeClick = async (score: number, displayRank: number, actualRank: number) => {
-    if (token && actualRank) {
-      dispatch(
-        fetchMoreStudents({
-          token,
-          courseId: selectedCourse?.id === 'overall' || selectedCourse?.id === '' 
-            ? undefined 
-            : selectedCourse?.id,
-          rank: actualRank,
-        })
-      );
-    }
-  };
 
   return (
     <div className="podium">
@@ -90,7 +72,9 @@ const Podium: React.FC<PodiumProps> = ({
                           ? second.displayRank 
                           : (second.rank || 2);
                         const actualRankForAPI = second.rank || 2;
-                        handleBadgeClick(second.score, displayRankForTitle, actualRankForAPI);
+                        if (onBadgeClick) {
+                          onBadgeClick(second.score, displayRankForTitle, actualRankForAPI);
+                        }
                       }}
                     >
                       {firstAdditional && (
@@ -171,7 +155,9 @@ const Podium: React.FC<PodiumProps> = ({
                           ? first.displayRank 
                           : (first.rank || 1);
                         const actualRankForAPI = first.rank || 1;
-                        handleBadgeClick(first.score, displayRankForTitle, actualRankForAPI);
+                        if (onBadgeClick) {
+                          onBadgeClick(first.score, displayRankForTitle, actualRankForAPI);
+                        }
                       }}
                     >
                       {firstAdditional && (
@@ -252,7 +238,9 @@ const Podium: React.FC<PodiumProps> = ({
                           ? third.displayRank 
                           : (third.rank || 3);
                         const actualRankForAPI = third.rank || 3;
-                        handleBadgeClick(third.score, displayRankForTitle, actualRankForAPI);
+                        if (onBadgeClick) {
+                          onBadgeClick(third.score, displayRankForTitle, actualRankForAPI);
+                        }
                       }}
                     >
                       {firstAdditional && (

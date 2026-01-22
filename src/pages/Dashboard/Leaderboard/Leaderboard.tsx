@@ -5,6 +5,8 @@ import {
   setSelectedCourse,
   setCourses,
   setToken,
+  openPopup,
+  fetchMoreStudents,
 } from '../../../store/slices/leaderboardSlice';
 import CourseSelector from './components/CourseSelector';
 import Podium from './components/Podium';
@@ -58,6 +60,32 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
     dispatch(setSelectedCourse(course));
   };
 
+  const handleBadgeClick = async (score: number, displayRank: number, actualRank: number) => {
+    if (!token || !actualRank) {
+      return;
+    }
+
+    // Use displayRank for title, actualRank for API call
+    const rankForTitle = displayRank || actualRank;
+
+    dispatch(openPopup({ score, rank: rankForTitle, actualRank }));
+
+    try {
+      await dispatch(
+        fetchMoreStudents({
+          token,
+          courseId: selectedCourse?.id === 'overall' || selectedCourse?.id === '' 
+            ? undefined 
+            : selectedCourse?.id,
+          rank: actualRank,
+          page: 1,
+        })
+      ).unwrap();
+    } catch (err) {
+      console.error('Error fetching more students:', err);
+    }
+  };
+
   return (
     <div className="leaderboard">
       <div className="leaderboard__container">
@@ -94,9 +122,8 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
         {!loading && !error && (
           <Podium
             topThree={topThree}
-            token={token}
-            selectedCourse={selectedCourse}
             scoreGroups={scoreGroups}
+            onBadgeClick={handleBadgeClick}
           />
         )}
       </div>
@@ -108,7 +135,7 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
         />
       )}
 
-      <ScoreGroupPopup token={token} selectedCourse={selectedCourse} />
+      <ScoreGroupPopup />
     </div>
   );
 };

@@ -26,6 +26,15 @@ const transformApiData = (apiData: LeaderboardApiResponse['Data']): LeaderboardP
   }));
 };
 
+interface PopupState {
+  isOpen: boolean;
+  score: number | null;
+  rank: number | null;
+  actualRank: number | null;
+  participants: LeaderboardParticipant[];
+  loading: boolean;
+}
+
 interface LeaderboardState {
   participants: LeaderboardParticipant[];
   topThree: LeaderboardParticipant[];
@@ -36,6 +45,7 @@ interface LeaderboardState {
   loading: boolean;
   error: string | null;
   token: string | null;
+  popup: PopupState;
 }
 
 const initialState: LeaderboardState = {
@@ -48,6 +58,14 @@ const initialState: LeaderboardState = {
   loading: false,
   error: null,
   token: null,
+  popup: {
+    isOpen: false,
+    score: null,
+    rank: null,
+    actualRank: null,
+    participants: [],
+    loading: false,
+  },
 };
 
 // Async thunks
@@ -115,6 +133,22 @@ const leaderboardSlice = createSlice({
     clearError: (state) => {
       state.error = null;
     },
+    openPopup: (state, action: PayloadAction<{ score: number; rank: number; actualRank: number }>) => {
+      state.popup.isOpen = true;
+      state.popup.score = action.payload.score;
+      state.popup.rank = action.payload.rank;
+      state.popup.actualRank = action.payload.actualRank;
+      state.popup.participants = [];
+      state.popup.loading = true;
+    },
+    closePopup: (state) => {
+      state.popup.isOpen = false;
+      state.popup.score = null;
+      state.popup.rank = null;
+      state.popup.actualRank = null;
+      state.popup.participants = [];
+      state.popup.loading = false;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -158,9 +192,32 @@ const leaderboardSlice = createSlice({
       .addCase(fetchLeaderboard.rejected, (state, action) => {
         state.loading = false;
         state.error = (action.payload as string) || 'Failed to fetch leaderboard';
+      })
+      // Fetch more students
+      .addCase(fetchMoreStudents.pending, (state, action) => {
+        // Only set loading to true if it's the first page (page 1)
+        const page = action.meta.arg.page || 1;
+        if (page === 1) {
+          state.popup.loading = true;
+        }
+      })
+      .addCase(fetchMoreStudents.fulfilled, (state, action) => {
+        state.popup.loading = false;
+        const transformed = transformApiData(action.payload.Data || []);
+        const page = action.meta.arg.page || 1;
+        if (page === 1) {
+          // First page - replace participants
+          state.popup.participants = transformed;
+        } else {
+          // Subsequent pages - append participants
+          state.popup.participants = [...state.popup.participants, ...transformed];
+        }
+      })
+      .addCase(fetchMoreStudents.rejected, (state) => {
+        state.popup.loading = false;
       });
   },
 });
 
-export const { setCourses, setSelectedCourse, setToken, clearError } = leaderboardSlice.actions;
+export const { setCourses, setSelectedCourse, setToken, clearError, openPopup, closePopup } = leaderboardSlice.actions;
 export default leaderboardSlice.reducer;
