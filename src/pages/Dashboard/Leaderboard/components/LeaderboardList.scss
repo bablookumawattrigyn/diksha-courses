@@ -24,8 +24,16 @@
   }
 
   &--highlighted {
-    background-color: #fff9e6;
-    border-left: 3px solid #d4af37;
+    background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%);
+    border-radius: 8px;
+    margin: 8px;
+    color: #ffffff;
+    border-bottom: none;
+    position: sticky;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    z-index: 10;
   }
 
   &:last-child {
@@ -36,7 +44,6 @@
 .leaderboard-list__rank {
   font-size: 14px;
   font-weight: 600;
-  color: #666;
   min-width: 40px;
 }
 
@@ -79,22 +86,23 @@
 .leaderboard-list__name {
   font-size: 14px;
   font-weight: 600;
-  color: #333;
   margin-bottom: 2px;
 }
 
 .leaderboard-list__location {
   font-size: 12px;
-  color: #666;
 }
 
 .leaderboard-list__score {
   font-size: 14px;
   font-weight: 600;
-  color: #d4af37;
   display: flex;
   align-items: center;
   gap: 4px;
+}
+
+.leaderboard-list__item--highlighted .leaderboard-list__star svg path {
+  fill: #ffffff;
 }
 
 .leaderboard-list__star {

@@ -19,7 +19,7 @@ const Dashboard: React.FC = () => {
                 </div>
                 <div className="col-6">
                     <div className="dashboard__leaderboard">
-                        <Leaderboard token="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJodHRwczovL2Rldi1sZWFybmluZy5kaWtzaGEuZ292LmluIiwidXNlciI6eyJpZCI6IjE1NjA0In0sImlhdCI6MTc2ODkwMTA4NywiZXhwIjoxNzY4OTg3NDg3fQ.VXOmWGDV3VKRfivbwHs9GRtH2hca5NybhIfiSVs_p3A" courses={courses} />
+                        <Leaderboard token="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJodHRwczovL2Rldi1sZWFybmluZy5kaWtzaGEuZ292LmluIiwidXNlciI6eyJpZCI6IjE1NjA0In0sImlhdCI6MTc2OTA2MTU0MywiZXhwIjoxNzY5MTQ3OTQzfQ.Qm1C03xl_HPBlGvG815QdNID39Pg8qNRvZ5If46QKsc" courses={courses} />
                     </div>
                 </div>
             </div>

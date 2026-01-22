@@ -108,3 +108,15 @@
   font-size: 14px;
   padding: 20px;
 }
+
+
+.podium__podium-base {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: auto;
+  z-index: 1;
+  margin-top: 10px;
+}
