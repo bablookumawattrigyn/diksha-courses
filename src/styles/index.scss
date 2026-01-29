@@ -1,2 +1,9 @@
+// Import Bootstrap
+@import '~bootstrap/scss/bootstrap';
+
+// Import Slick Carousel
+@import '~slick-carousel/slick/slick.css';
+@import '~slick-carousel/slick/slick-theme.css';
+
+// Import custom variables and globals
 @import './variables';
-@import './globals';
