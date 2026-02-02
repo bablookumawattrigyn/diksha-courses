@@ -1,0 +1,37 @@
+.filter-dropdown-btn {
+  background-color: #ffffff !important;
+  border-color: #757575 !important;
+  color: #757575 !important;
+  
+  &:hover {
+    background-color: #ffffff !important;
+    border-color: #757575 !important;
+    color: #757575 !important;
+  }
+  &:focus {
+    background-color: #ffffff !important;
+    border-color: #757575 !important;
+    color: #757575 !important;
+  }
+}
+
+.filter-count-badge {
+  background-color: #F2E3DD;
+  color: #A47864;
+  border-radius: 24px;
+  padding: 2px 8px;
+  font-size: 0.875rem;
+  margin-left: 4px;
+  display: inline-block;
+}
+
+.clear-all-link {
+  color: #757575;
+  font-size: 0.875rem;
+  
+  &:hover,
+  &:focus {
+    color: #A47864;
+    text-decoration: underline !important;
+  }
+}

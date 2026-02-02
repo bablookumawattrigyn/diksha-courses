@@ -5,6 +5,94 @@ body {
   background-color: #FDF8F7 !important;
 }
 
+/****** COMMON CSS ******/
+.app-layout__content, .filter-sidebar__content {  
+  a {
+    font-weight: 600;
+    color: $link-color !important;
+    &:hover {
+      color: $link-hover-color !important;
+      text-decoration: none !important;
+    }
+  }
+}
+h1 {
+  font-family: Poppins;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+
+}
+.card {
+  border-radius: 12px !important;
+  border: 1px solid rgba(244, 246, 250, 1) !important;
+  box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.14);
+  .card-header {
+    font-family: Poppins;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    background: none;
+    .form-select {
+      font-size: 12px;
+      font-weight: normal;
+    }
+    input[type=date] {      
+      font-size: 12px;
+      font-weight: normal;
+    }
+  }
+  
+  .card-footer {
+    border: none;
+    background: none;
+  }
+}
+input, select, textarea {
+  border: 1px solid #757575 !important;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  
+  &:hover,
+  &:focus,
+  &:active,
+  &:disabled,
+  &.active,
+  &.disabled {
+    background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+  }
+}
+
+.breadcrumb {
+  .breadcrumb-item {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6c757d;
+
+    &.active {
+      color: #343a40;
+      font-weight: 600;
+    }
+  }
+}
+.breadcrumb-item + .breadcrumb-item::before {
+  
+  padding: 0 1rem;
+  content: "" !important;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat;
+  background-position: center;
+  vertical-align: middle;
+}
+
 /****** HEADER******/
 .header {
   display: flex;
@@ -76,38 +164,47 @@ body {
   }
 
   &__right {
+    margin-left: 75px;
     display: flex;
     align-items: center;
     gap: 12px;
+    flex: 1;
   }
 
   &__search-container {
     display: flex;
     align-items: center;
     position: relative;
+    justify-content: flex-end;
+    flex: 1;
+  }
+
+  &__search-icon {
+    order: 2;
+    flex-shrink: 0;
   }
 
   &__search-input {
     width: 0;
     height: 40px;
     padding: 0;
-    border: 1px solid transparent;
+    border: none !important;
     border-radius: 20px;
     outline: none;
-    background-color: #f5f5f5;
+    background-color: #fff;
     font-size: 14px;
     opacity: 0;
     transition: width 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
     margin-right: 8px;
+    box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.14);
+    order: 1;
 
     &--active {
-      width: 250px;
+      width: 95%;
       padding: 0 16px;
       opacity: 1;
-      border-color: #e0e0e0;
 
       &:focus {
-        border-color: #0d6efd;
         background-color: white;
       }
     }
@@ -416,42 +513,6 @@ body {
   }
 }
 
-/****** COMMON CSS ******/
-h1 {
-  font-family: Poppins;
-  font-size: 20px !important;
-  font-weight: 600 !important;
-
-}
-.card {
-  border-radius: 12px !important;
-  border: 1px solid rgba(244, 246, 250, 1) !important;
-  box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.14);
-  .card-header {
-    font-family: Poppins;
-    font-size: 16px;
-    font-weight: 700;
-    border: none;
-    background: none;
-    .form-select {
-      font-size: 12px;
-      font-weight: normal;
-    }
-    input[type=date] {      
-      font-size: 12px;
-      font-weight: normal;
-    }
-  }
-  
-  .card-footer {
-    border: none;
-    background: none;
-  }
-}
-input, select, textarea {
-  border: 1px solid #757575 !important;
-}
-
 /****** DASHBOARD ******/
 .dashboard {
   &__leaderboard {
@@ -588,16 +649,34 @@ input, select, textarea {
     font-size: 12px;
     .btn-primary {
       background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%);
-      color: white;
+      color: #ffffff !important;
       font-size: 12px;
       border-radius: 20px;
       border: none;
       &:hover {
         background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%);
-        color: white;
+        color: #ffffff !important;
       }
     }
   }
 }
 
 /****** SIDEBAR ******/
+
+/****** MY LEARNING ******/
+.learnings {
+  padding: 2px;
+  border-radius: 5px;
+  border: 1px solid #A47864;
+  .btn {
+    padding: 5px 20px !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+  }
+  button.btn-active {
+    color: #fff !important;
+    border-radius: 5px !important;
+    border: none !important;
+    background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%);
+  }
+}

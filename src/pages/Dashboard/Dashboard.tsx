@@ -193,7 +193,7 @@ const Dashboard: React.FC = () => {
 
     return (
         <div className="dashboard">
-            <h1>Hi Vidya! Welcome to DIKSHA </h1>
+            <h1>Hi Vidya! Welcome to DIKSHA</h1>
             <div className="row">
                 <div className="col-md-8">
                     <div className="row mb-3">
@@ -322,7 +322,7 @@ const Dashboard: React.FC = () => {
                         </div>
                     </div>
                 </div>
-                <div className="col-md-4 d-flex">
+                <div className="col-md-4">
                     <div className="dashboard__leaderboard">
                         <Leaderboard token="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJodHRwczovL2Rldi1sZWFybmluZy5kaWtzaGEuZ292LmluIiwidXNlciI6eyJpZCI6IjE1MzcyIn0sImlhdCI6MTc2OTY3NDAxOSwiZXhwIjoxNzY5NzYwNDE5fQ.keS5Edsq6zi57yabvGXGgkgWYViNqb3V43DLQ08uS5c" courses={courses} />
                     </div>
