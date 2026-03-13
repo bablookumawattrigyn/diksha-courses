@@ -2,16 +2,16 @@
 
 body {
   font-family: Poppins, sans-serif !important;
-  background-color: #FDF8F7 !important;
+  background-color: $default-bg !important;
 }
 
 /****** COMMON CSS ******/
 .app-layout__content, .filter-sidebar__content {  
   a {
     font-weight: 600;
-    color: $link-color !important;
+    color: $primary-color !important;
     &:hover {
-      color: $link-hover-color !important;
+      color: $primary-hover-color !important;
       text-decoration: none !important;
     }
   }
@@ -52,7 +52,7 @@ input, select, textarea {
 }
 
 .btn-primary {
-  background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%) !important;
+  background: $theme-color !important;
   border: none !important;
   color: #ffffff !important;
   
@@ -62,7 +62,7 @@ input, select, textarea {
   &:disabled,
   &.active,
   &.disabled {
-    background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%) !important;
+    background: $theme-color !important;
     border: none !important;
     color: #ffffff !important;
   }
@@ -108,7 +108,7 @@ input, select, textarea {
   right: 0;
   z-index: 1001;
   // box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  background-color: #FDF8F7;
+  background-color: $default-bg;
 
   &__left {
     display: flex;
@@ -262,7 +262,7 @@ input, select, textarea {
     padding: 8px 16px;
     border-radius: 10px;
     border: none;
-    background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%);
+    background: $theme-color;
     color: white;
     cursor: pointer;
     transition: background-color 0.2s;
@@ -273,7 +273,7 @@ input, select, textarea {
     }
 
     &:hover {
-      background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%);
+      background: $theme-color;
       color: white;
     }
 
@@ -436,7 +436,7 @@ input, select, textarea {
     cursor: pointer;
 
     &:hover {
-      background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%);
+      background: $theme-color;
       color: white;
       font-weight: 600;
       .sidebar__nav-icon {
@@ -445,7 +445,7 @@ input, select, textarea {
     }
 
     &--active {
-      background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%);
+      background: $theme-color;
       color: white;
       font-weight: 600;
 
@@ -483,7 +483,7 @@ input, select, textarea {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: #FDF8F7;
+  background-color: $default-bg;
 
   &__body {
     display: flex;
@@ -648,13 +648,13 @@ input, select, textarea {
     background-color: #FEF8F3;
     font-size: 12px;
     .btn-primary {
-      background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%);
+      background: $theme-color;
       color: #ffffff !important;
       font-size: 12px;
       border-radius: 20px;
       border: none;
       &:hover {
-        background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%);
+        background: $theme-color;
         color: #ffffff !important;
       }
     }
@@ -667,7 +667,7 @@ input, select, textarea {
 .learnings {
   padding: 2px;
   border-radius: 5px;
-  border: 1px solid #A47864;
+  border: 1px solid $primary-color;
   .btn {
     padding: 5px 20px !important;
     font-size: 11px !important;
@@ -677,6 +677,6 @@ input, select, textarea {
     color: #fff !important;
     border-radius: 5px !important;
     border: none !important;
-    background: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%);
+    background: $theme-color;
   }
 }

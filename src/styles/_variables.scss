@@ -1,11 +1,12 @@
 // Colors
-$primary-color: #f97316;
+$primary-color: #A47864;
+$default-bg: #80b5d5;
+$theme-color: linear-gradient(90deg, #7F4202 0%, #CA6B07 50.96%, #7F4202 100%);
 $secondary-color: #d97706;
 $background-color: #f5f5f5;
 $text-color: #333333;
 $text-light: #666666;
-$link-color: #A47864;
-$link-hover-color: darken($link-color, 10%);
+$primary-hover-color: darken($primary-color, 10%);
 
 // Spacing
 $spacing-xs: 4px;
