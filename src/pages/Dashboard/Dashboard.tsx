@@ -6,6 +6,164 @@ import Leaderboard from './Leaderboard';
 
 am4core.useTheme(am4themes_animated);
 
+type ProgressChartData = {
+    totalModule: number;
+    completedModules: number;
+};
+
+function amChart(amChartId: string, chartData: ProgressChartData) {
+    let chart: am4charts.PieChart | null = null;
+    let hideTimeoutId: number | null = null;
+
+    const timeoutId = window.setTimeout(() => {
+        const chartContainer = document.getElementById(amChartId);
+        if (chartContainer) {
+            const parent = chartContainer.parentNode as ParentNode | null;
+            if (parent && 'querySelector' in parent) {
+                const existingHeading = (parent as ParentNode & { querySelector: (selector: string) => Element | null }).querySelector('.chart-heading');
+                if (!existingHeading) {
+                    const heading = document.createElement('h5');
+                    heading.textContent = 'Progress Tracker';
+                    heading.classList.add('chart-heading');
+                    heading.style.textAlign = 'center';
+                    heading.style.margin = '8px 0 4px 0';
+                    heading.style.fontSize = '16px';
+                    heading.style.fontWeight = '600';
+                    parent.insertBefore(heading, chartContainer);
+                }
+            }
+        }
+
+        am4core.useTheme(am4themes_animated);
+
+        chart = am4core.create(amChartId, am4charts.PieChart);
+        chart.logo.disabled = true;
+        chart.innerRadius = am4core.percent(60);
+
+        chart.startAngle = 0;
+        chart.endAngle = 360;
+
+        chart.data = [
+            { status: 'Completed', count: chartData.completedModules },
+            { status: 'Pending', count: chartData.totalModule - chartData.completedModules }
+        ];
+
+        const pieSeries = chart.series.push(new am4charts.PieSeries());
+        pieSeries.dataFields.value = 'count';
+        pieSeries.dataFields.category = 'status';
+
+        pieSeries.legendSettings.labelText = '{value} {category}';
+
+        const completedGradient = new am4core.LinearGradient();
+        completedGradient.rotation = 180;
+        completedGradient.stops.push({ offset: 0, color: am4core.color('#7F4202') });
+        completedGradient.stops.push({ offset: 0.5144, color: am4core.color('#CA6B07') });
+        completedGradient.stops.push({ offset: 1, color: am4core.color('#7F4202') });
+
+        const pendingGradient = new am4core.LinearGradient();
+        pendingGradient.rotation = 90;
+        pendingGradient.stops.push({ offset: 0, color: am4core.color('#CAA446') });
+        pendingGradient.stops.push({ offset: 0.45, color: am4core.color('#FAD968') });
+        pendingGradient.stops.push({ offset: 0.55, color: am4core.color('#FAD968') });
+        pendingGradient.stops.push({ offset: 1, color: am4core.color('#CAA446') });
+
+        pieSeries.slices.template.fillOpacity = 1;
+
+        pieSeries.slices.template.adapter.add('fill', (fill, target) => {
+            const category = (target?.dataItem as any)?.category as string | undefined;
+            if (category === 'Completed') return completedGradient;
+            if (category === 'Pending') return pendingGradient;
+            return fill;
+        });
+
+        pieSeries.labels.template.disabled = true;
+        pieSeries.ticks.template.disabled = true;
+
+        pieSeries.slices.template.adapter.add('radius', (radius, target) => {
+            const category = (target?.dataItem as any)?.category as string | undefined;
+            if (category === 'Pending') return radius * 1.15;
+            return radius;
+        });
+
+        chart.legend = new am4charts.Legend();
+        chart.legend.position = 'bottom';
+        chart.legend.layout = 'horizontal';
+        chart.legend.contentAlign = 'center';
+        chart.legend.paddingTop = 0;
+        chart.legend.paddingBottom = 0;
+        chart.legend.labels.template.fontSize = 12;
+        chart.legend.labels.template.fontWeight = 'bold';
+
+        chart.legend.itemContainers.template.paddingTop = 0;
+        chart.legend.itemContainers.template.paddingBottom = 0;
+        chart.legend.itemContainers.template.paddingLeft = 0;
+        chart.legend.itemContainers.template.paddingRight = 0;
+        chart.legend.itemContainers.template.marginTop = 0;
+        chart.legend.itemContainers.template.marginBottom = 0;
+        chart.legend.itemContainers.template.minHeight = undefined;
+        chart.legend.itemContainers.template.height = 20;
+        chart.legend.itemContainers.template.valign = 'middle';
+
+        chart.legend.markers.template.width = 6;
+        chart.legend.markers.template.height = 6;
+        (chart.legend.markers.template as any).cornerRadius = 3;
+        chart.legend.markers.template.valign = 'middle';
+
+        // keep legend full-width without relying on Percent typing
+        chart.legend.scrollable = false;
+
+        const total = chartData.totalModule;
+
+        const topLabel = chart.seriesContainer.createChild(am4core.Label);
+        topLabel.text = 'Total';
+        topLabel.horizontalCenter = 'middle';
+        topLabel.verticalCenter = 'middle';
+        topLabel.fontSize = 12;
+        topLabel.fontWeight = '600';
+        topLabel.dy = -20;
+
+        const middleLabel = chart.seriesContainer.createChild(am4core.Label);
+        middleLabel.text = total.toString();
+        middleLabel.horizontalCenter = 'middle';
+        middleLabel.verticalCenter = 'middle';
+        middleLabel.fontSize = 24;
+        middleLabel.fontWeight = '700';
+        middleLabel.dy = 0;
+
+        const bottomLabel = chart.seriesContainer.createChild(am4core.Label);
+        bottomLabel.text = 'Resources';
+        bottomLabel.horizontalCenter = 'middle';
+        bottomLabel.verticalCenter = 'middle';
+        bottomLabel.fontSize = 12;
+        bottomLabel.fontWeight = '500';
+        bottomLabel.dy = 20;
+
+        hideTimeoutId = window.setTimeout(() => {
+            const legendItems = document.querySelectorAll('[aria-label="Legend"] [aria-label="%"]');
+            legendItems.forEach(el => {
+                if (el instanceof SVGGElement || el instanceof SVGTextElement) {
+                    el.setAttribute('visibility', 'hidden');
+                }
+            });
+        }, 200);
+
+        const el = document.getElementById(amChartId);
+        if (el) el.hidden = false;
+
+        return chart;
+    }, 1500);
+
+    const dispose = () => {
+        window.clearTimeout(timeoutId);
+        if (hideTimeoutId !== null) window.clearTimeout(hideTimeoutId);
+        if (chart) chart.dispose();
+        chart = null;
+        hideTimeoutId = null;
+    };
+
+    return { timeoutId, dispose };
+}
+
 const Dashboard: React.FC = () => {
     // Sample progress data
     const progressData = [
@@ -15,10 +173,7 @@ const Dashboard: React.FC = () => {
             duedate: '12-07-2024',
             hoursSpent: '10',
             title: 'Resources Status',
-            chartData: [
-                { category: 'Pending', value: 75, gradient: true, gradientColors: ['#CAA446', '#FAD968', '#CAA446'] },
-                { category: 'Completed', value: 25, gradient: true, gradientColors: ['#7F4202', '#CA6B07', '#7F4202'] }
-            ]
+            chartData: { totalModule: 100, completedModules: 25 }
         },
         { 
             id: 2, 
@@ -26,10 +181,7 @@ const Dashboard: React.FC = () => {
             duedate: '12-07-2024',
             hoursSpent: '10',
             title: 'Resources Status',
-            chartData: [
-                { category: 'Pending', value: 50, gradient: true, gradientColors: ['#CAA446', '#FAD968', '#CAA446'] },
-                { category: 'Completed', value: 50, gradient: true, gradientColors: ['#7F4202', '#CA6B07', '#7F4202'] }
-            ]
+            chartData: { totalModule: 100, completedModules: 50 }
         },
         { 
             id: 3, 
@@ -37,10 +189,7 @@ const Dashboard: React.FC = () => {
             duedate: '12-07-2024',
             hoursSpent: '10',
             title: 'Resources Status',
-            chartData: [
-                { category: 'Pending', value: 30, gradient: true, gradientColors: ['#CAA446', '#FAD968', '#CAA446'] },
-                { category: 'Completed', value: 70, gradient: true, gradientColors: ['#7F4202', '#CA6B07', '#7F4202'] }
-            ]
+            chartData: { totalModule: 100, completedModules: 70 }
         },
         { 
             id: 4, 
@@ -48,10 +197,7 @@ const Dashboard: React.FC = () => {
             duedate: '12-07-2024',
             hoursSpent: '10',
             title: 'Resources Status',
-            chartData: [
-                { category: 'Pending', value: 90, gradient: true, gradientColors: ['#CAA446', '#FAD968', '#CAA446'] },
-                { category: 'Completed', value: 10, gradient: true, gradientColors: ['#7F4202', '#CA6B07', '#7F4202'] }
-            ]
+            chartData: { totalModule: 100, completedModules: 10 }
         },
     ];
 
@@ -87,59 +233,11 @@ const Dashboard: React.FC = () => {
     ];
 
     useEffect(() => {
-        const charts: am4charts.PieChart[] = [];
+        const chartDisposers: Array<() => void> = [];
 
         progressData.forEach((item) => {
-            const chart = am4core.create(`chartdiv-${item.id}`, am4charts.PieChart);
-            chart.data = item.chartData;
-
-            const pieSeries = chart.series.push(new am4charts.PieSeries());
-            pieSeries.dataFields.value = 'value';
-            pieSeries.dataFields.category = 'category';
-            pieSeries.slices.template.stroke = am4core.color('#fff');
-            pieSeries.slices.template.strokeWidth = 2;
-            pieSeries.slices.template.strokeOpacity = 1;
-            pieSeries.labels.template.disabled = true;
-            pieSeries.ticks.template.disabled = true;
-
-            // Apply gradient to all slices
-            pieSeries.slices.template.adapter.add('fill', (fill, target) => {
-                if (target.dataItem && target.dataItem.dataContext) {
-                    const context = target.dataItem.dataContext as any;
-                    if (context.gradient && context.gradientColors) {
-                        const gradient = new am4core.LinearGradient();
-                        context.gradientColors.forEach((color: string) => {
-                            gradient.addColor(am4core.color(color));
-                        });
-                        return gradient;
-                    }
-                }
-                return fill;
-            });
-
-            chart.innerRadius = am4core.percent(60);
-
-            // Add legend
-            chart.legend = new am4charts.Legend();
-            chart.legend.position = 'bottom';
-            chart.legend.fontSize = 12;
-            chart.legend.markers.template.width = 10;
-            chart.legend.markers.template.height = 10;
-            
-            // Make legend markers circular
-            const markerTemplate = chart.legend.markers.template;
-            const marker = markerTemplate.children.getIndex(0) as am4core.RoundedRectangle;
-            marker.cornerRadius(10, 10, 10, 10);
-
-            // Customize legend labels to show values in bold black
-            chart.legend.labels.template.text = '{category}';
-            chart.legend.valueLabels.template.text = '{value}';
-            chart.legend.valueLabels.template.fill = am4core.color('#000');
-            chart.legend.valueLabels.template.fontWeight = 'bold';
-            chart.legend.valueLabels.template.fontSize = 12;
-            chart.legend.labels.template.marginRight = 10;
-
-            charts.push(chart);
+            const { dispose } = amChart(`chartdiv-${item.id}`, item.chartData);
+            chartDisposers.push(dispose);
         });
 
         // Create area chart for learning time
@@ -186,7 +284,7 @@ const Dashboard: React.FC = () => {
         areaChart.cursor.lineX.strokeDasharray = '3,3';
 
         return () => {
-            charts.forEach(chart => chart.dispose());
+            chartDisposers.forEach(dispose => dispose());
             areaChart.dispose();
         };
     }, []);
