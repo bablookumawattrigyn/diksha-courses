@@ -58,6 +58,8 @@ function amChart(amChartId: string, chartData: ProgressChartData) {
         pieSeries.dataFields.category = 'status';
 
         pieSeries.legendSettings.labelText = '{value} {category}';
+        // Don't show a separate value/percent column in legend
+        (pieSeries.legendSettings as any).valueText = '';
 
         const completedGradient = new am4core.LinearGradient();
         completedGradient.rotation = 180;
@@ -98,6 +100,8 @@ function amChart(amChartId: string, chartData: ProgressChartData) {
         chart.legend.paddingBottom = 0;
         chart.legend.labels.template.fontSize = 12;
         chart.legend.labels.template.fontWeight = 'bold';
+        // Ensure only the label text (e.g. "10 Completed") is shown
+        chart.legend.valueLabels.template.disabled = true;
 
         chart.legend.itemContainers.template.paddingTop = 0;
         chart.legend.itemContainers.template.paddingBottom = 0;
@@ -142,15 +146,6 @@ function amChart(amChartId: string, chartData: ProgressChartData) {
         bottomLabel.fontSize = 12;
         bottomLabel.fontWeight = '500';
         bottomLabel.dy = 20;
-
-        hideTimeoutId = window.setTimeout(() => {
-            const legendItems = document.querySelectorAll('[aria-label="Legend"] [aria-label="%"]');
-            legendItems.forEach(el => {
-                if (el instanceof SVGGElement || el instanceof SVGTextElement) {
-                    el.setAttribute('visibility', 'hidden');
-                }
-            });
-        }, 200);
 
         const el = document.getElementById(amChartId);
         if (el) el.hidden = false;
@@ -270,7 +265,6 @@ const Dashboard: React.FC = () => {
             heading: 'Exploring Literature: Stories & Styles',
             duedate: '12-07-2024',
             hoursSpent: '10',
-            title: 'Resources Status',
             chartData: { totalModule: 100, completedModules: 25 }
         },
         { 
@@ -278,7 +272,6 @@ const Dashboard: React.FC = () => {
             heading: 'Exploring Literature: Stories & Styles',
             duedate: '12-07-2024',
             hoursSpent: '10',
-            title: 'Resources Status',
             chartData: { totalModule: 100, completedModules: 50 }
         },
         { 
@@ -286,7 +279,6 @@ const Dashboard: React.FC = () => {
             heading: 'Exploring Literature: Stories & Styles',
             duedate: '12-07-2024',
             hoursSpent: '10',
-            title: 'Resources Status',
             chartData: { totalModule: 100, completedModules: 70 }
         },
         { 
@@ -294,7 +286,6 @@ const Dashboard: React.FC = () => {
             heading: 'Exploring Literature: Stories & Styles',
             duedate: '12-07-2024',
             hoursSpent: '10',
-            title: 'Resources Status',
             chartData: { totalModule: 100, completedModules: 10 }
         },
     ];
@@ -416,7 +407,6 @@ const Dashboard: React.FC = () => {
                                                             <span>Due Date : {item.duedate}</span>
                                                             <span>Hours Spent : {item.hoursSpent}</span>
                                                         </small>
-                                                        <h6 className="mb-2">{item.title}</h6>
                                                         <div id={`chartdiv-${item.id}`} style={{ width: '100%', height: '200px' }}></div>
                                                     </div>
                                                 </div>
