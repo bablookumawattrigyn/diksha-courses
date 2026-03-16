@@ -11,6 +11,11 @@ type ProgressChartData = {
     completedModules: number;
 };
 
+type LearningHoursPoint = {
+    date: Date | string;
+    hours: number;
+};
+
 function amChart(amChartId: string, chartData: ProgressChartData) {
     let chart: am4charts.PieChart | null = null;
     let hideTimeoutId: number | null = null;
@@ -164,6 +169,99 @@ function amChart(amChartId: string, chartData: ProgressChartData) {
     return { timeoutId, dispose };
 }
 
+function inititalizeLearningHours(elementId: string, data: LearningHoursPoint[]) {
+    am4core.useTheme(am4themes_animated);
+
+    const chart = am4core.create(elementId, am4charts.XYChart);
+    chart.logo.disabled = true;
+    chart.data = data as any;
+
+    const dateAxis = chart.xAxes.push(new am4charts.DateAxis());
+    dateAxis.renderer.minGridDistance = 40;
+    dateAxis.renderer.labels.template.fill = am4core.color('#8B8B8B');
+    dateAxis.renderer.grid.template.stroke = am4core.color('#F3F3F3');
+    (dateAxis as any).extraMin = 0;
+    (dateAxis as any).extraMax = 0;
+    dateAxis.startLocation = 0;
+    dateAxis.endLocation = 1;
+    dateAxis.renderer.cellStartLocation = 0;
+    dateAxis.renderer.cellEndLocation = 1;
+    dateAxis.cursorTooltipEnabled = false;
+
+    const valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
+    valueAxis.min = 0;
+    valueAxis.max = 80;
+    valueAxis.strictMinMax = true;
+    valueAxis.renderer.labels.template.fill = am4core.color('#8B8B8B');
+    valueAxis.renderer.line.strokeOpacity = 0;
+    valueAxis.renderer.minGridDistance = 30;
+    valueAxis.renderer.ticks.template.strokeOpacity = 0;
+    valueAxis.renderer.numberFormatter = new am4core.NumberFormatter();
+    valueAxis.renderer.numberFormatter.numberFormat = '#';
+    valueAxis.renderer.labels.template.adapter.add('textOutput', (text) => {
+        const n = Number.parseInt(String(text), 10);
+        return Number.isFinite(n) && n % 20 === 0 ? String(text) : '';
+    });
+    valueAxis.cursorTooltipEnabled = false;
+
+    const mainSeries = chart.series.push(new am4charts.LineSeries());
+    mainSeries.dataFields.valueY = 'hours';
+    mainSeries.dataFields.dateX = 'date';
+    mainSeries.strokeWidth = 2;
+    mainSeries.tensionX = 0.8;
+    mainSeries.stroke = am4core.color('#c96d00');
+
+    const gradient = new am4core.LinearGradient();
+    gradient.addColor(am4core.color('#FFF7EB'), 0);
+    gradient.addColor(am4core.color('#FFFFFF'), 1);
+    gradient.rotation = 90;
+    mainSeries.fill = gradient;
+    mainSeries.fillOpacity = 1;
+
+    const shadowLine = chart.series.push(new am4charts.LineSeries());
+    shadowLine.dataFields.valueY = 'hours';
+    shadowLine.dataFields.dateX = 'date';
+    shadowLine.strokeWidth = 6;
+    shadowLine.tensionX = 0.9;
+    shadowLine.tooltipText = '';
+    shadowLine.fillOpacity = 0;
+    shadowLine.stroke = am4core.color('rgba(251, 174, 66, 1)');
+    shadowLine.strokeOpacity = 0.3;
+
+    // Offset shadow downwards slightly (match the original site)
+    (shadowLine as any).adapter.add('y', (y: number) => y + 9);
+
+    chart.series.moveValue(shadowLine, 0);
+
+    const tooltipGradient = new am4core.LinearGradient();
+    tooltipGradient.rotation = 0;
+    tooltipGradient.addColor(am4core.color('#7F4202'), 1);
+    tooltipGradient.addColor(am4core.color('#A55B10'), 0.9);
+    tooltipGradient.addColor(am4core.color('#7F4202'), 1);
+
+    mainSeries.tooltip.getFillFromObject = false;
+    mainSeries.tooltip.background.fill = tooltipGradient;
+    mainSeries.tooltip.background.fillOpacity = 1;
+    mainSeries.tooltip.background.filters.clear();
+    mainSeries.tooltip.background.strokeOpacity = 0;
+    mainSeries.tooltip.background.strokeWidth = 0;
+    mainSeries.tooltip.background.cornerRadius = 4;
+    mainSeries.tooltip.label.fill = am4core.color('#FFFFFF');
+    mainSeries.tooltip.label.fontWeight = 'bold';
+    mainSeries.tooltip.label.opacity = 1;
+    mainSeries.tooltip.pointerOrientation = 'down';
+    (mainSeries.tooltip as unknown as Record<string, any>)['pointerLength'] = 10;
+    (mainSeries.tooltip as unknown as Record<string, any>)['pointerWidth'] = 15;
+    mainSeries.tooltipText = "{valueY} Hours, {dateX.formatDate('EEE dd MMMM')}";
+
+    chart.cursor = new am4charts.XYCursor();
+    chart.cursor.xAxis = dateAxis;
+
+    return {
+        dispose: () => chart.dispose()
+    };
+}
+
 const Dashboard: React.FC = () => {
     // Sample progress data
     const progressData = [
@@ -219,16 +317,16 @@ const Dashboard: React.FC = () => {
         { date: new Date(2025, 0, 1), hours: 2 },
         { date: new Date(2025, 0, 2), hours: 3 },
         { date: new Date(2025, 0, 3), hours: 1.5 },
-        { date: new Date(2025, 0, 4), hours: 4 },
+        { date: new Date(2025, 0, 4), hours: 40 },
         { date: new Date(2025, 0, 5), hours: 2.5 },
         { date: new Date(2025, 0, 6), hours: 3.5 },
-        { date: new Date(2025, 0, 7), hours: 5 },
+        { date: new Date(2025, 0, 7), hours: 50 },
         { date: new Date(2025, 0, 8), hours: 2 },
         { date: new Date(2025, 0, 9), hours: 4.5 },
         { date: new Date(2025, 0, 10), hours: 3 },
         { date: new Date(2025, 0, 11), hours: 2.5 },
-        { date: new Date(2025, 0, 12), hours: 6 },
-        { date: new Date(2025, 0, 13), hours: 3.5 },
+        { date: new Date(2025, 0, 12), hours: 60 },
+        { date: new Date(2025, 0, 13), hours: 30.5 },
         { date: new Date(2025, 0, 14), hours: 4 },
     ];
 
@@ -240,52 +338,11 @@ const Dashboard: React.FC = () => {
             chartDisposers.push(dispose);
         });
 
-        // Create area chart for learning time
-        const areaChart = am4core.create('learningTimeChart', am4charts.XYChart);
-        areaChart.data = learningTimeData;
-
-        // Create date axis
-        const dateAxis = areaChart.xAxes.push(new am4charts.DateAxis());
-        dateAxis.renderer.grid.template.location = 0;
-        dateAxis.renderer.minGridDistance = 50;
-        dateAxis.renderer.labels.template.fill = am4core.color('#666');
-        dateAxis.renderer.labels.template.fontSize = 12;
-
-        // Create value axis
-        const valueAxis = areaChart.yAxes.push(new am4charts.ValueAxis());
-        valueAxis.title.text = 'Hours';
-        valueAxis.title.fill = am4core.color('#666');
-        valueAxis.renderer.labels.template.fill = am4core.color('#666');
-        valueAxis.renderer.labels.template.fontSize = 12;
-
-        // Create series
-        const series = areaChart.series.push(new am4charts.LineSeries());
-        series.dataFields.valueY = 'hours';
-        series.dataFields.dateX = 'date';
-        series.strokeWidth = 1;
-        series.stroke = am4core.color('#A55B10');
-        series.fill = am4core.color('#FFF7EB');
-        series.fillOpacity = 0.3;
-        series.tensionX = 0.8;
-
-        // Add tooltip
-        series.tooltipText = '{dateX.formatDate("MMM dd")}: {valueY} hours';
-        series.tooltip.pointerOrientation = 'vertical';
-        series.tooltip.background.cornerRadius = 4;
-        series.tooltip.background.fillOpacity = 0.9;
-        series.tooltip.fontSize = 12;
-        series.tooltip.fill = am4core.color('#A55B10');
-
-        // Add cursor
-        areaChart.cursor = new am4charts.XYCursor();
-        areaChart.cursor.lineY.disabled = true;
-        areaChart.cursor.lineX.stroke = am4core.color('#999');
-        areaChart.cursor.lineX.strokeWidth = 1;
-        areaChart.cursor.lineX.strokeDasharray = '3,3';
+        const { dispose: disposeLearningChart } = inititalizeLearningHours('learningTimeChart', learningTimeData);
 
         return () => {
             chartDisposers.forEach(dispose => dispose());
-            areaChart.dispose();
+            disposeLearningChart();
         };
     }, []);
 
