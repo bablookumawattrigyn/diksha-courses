@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PodcastFeature, { type IngestPayload } from '../../../components/PodcastFeature';
 
 const LessonsTab: React.FC = () => {
   const modules = [
@@ -22,15 +23,47 @@ const LessonsTab: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>('m1');
   const toggle = (id: string) => setOpenId(prev => (prev === id ? null : id));
 
-  const Pills = () => (
+  // Static payload for now (later: build from API file URLs)
+  const ingestPayload: IngestPayload = {
+    module_id: 'audio-section-2245',
+    files: [
+      { url: 'https://bmzbbujw9kal.compat.objectstorage.ap-mumbai-1.oraclecloud.com/diksha-lms-bucket/migrated_lms/680600b3a1d5d_1745223859_43_Matter.mp4' },
+      { url: 'https://bmzbbujw9kal.compat.objectstorage.ap-mumbai-1.oraclecloud.com/diksha-lms-bucket/migrated_lms/680601aa0ded2_1745224106_43_Explain the composition of matter and their properties .mp4' },
+      { url: 'https://bmzbbujw9kal.compat.objectstorage.ap-mumbai-1.oraclecloud.com/diksha-lms-bucket/migrated_lms/68062c03cf39d_1745234947_43_Illustrate%20the%20concept%20of%20diffusion.mp4' },
+      { url: 'https://bmzbbujw9kal.compat.objectstorage.ap-mumbai-1.oraclecloud.com/diksha-lms-bucket/migrated_lms/67e7ccae36204_1743244462_43_T8_Transformation between different states of matter.mp4' },
+      { url: 'https://bmzbbujw9kal.compat.objectstorage.ap-mumbai-1.oraclecloud.com/diksha-lms-bucket/migrated_lms/67e7cd10a31da_1743244560_43_T9_Sublimation.mp4' },
+      { url: 'https://bmzbbujw9kal.compat.objectstorage.ap-mumbai-1.oraclecloud.com/diksha-lms-bucket/migrated_lms/67e7ce4b371aa_1743244875_43_T10_Latent heat of fusion and vaporisation.mp4' },
+      { url: 'https://bmzbbujw9kal.compat.objectstorage.ap-mumbai-1.oraclecloud.com/diksha-lms-bucket/migrated_lms/67e7d118be160_1743245592_43_T12_Factors affecting change of state of matter.mp4' },
+      { url: 'https://bmzbbujw9kal.compat.objectstorage.ap-mumbai-1.oraclecloud.com/diksha-lms-bucket/migrated_lms/67e7d1ad0b847_1743245741_43_T13_Evapoartion and factors affecting rate of evaporation.mp4' },
+      { url: 'https://bmzbbujw9kal.compat.objectstorage.ap-mumbai-1.oraclecloud.com/diksha-lms-bucket/migrated_lms/680722abc9ff7_1745298091_43_Classification%20of%20solids%2C%20liquids%20and%20gases%20based%20on%20their%20properties.mp4' },
+      { url: 'https://bmzbbujw9kal.compat.objectstorage.ap-mumbai-1.oraclecloud.com/diksha-lms-bucket/68a5575a91ceb_1755666266_43_Effect%20of%20temperature%20and%20pressure%20on%20diffusion%20.mp4' },
+      { url: 'https://bmzbbujw9kal.compat.objectstorage.ap-mumbai-1.oraclecloud.com/diksha-lms-bucket/68a565a9c3511_1755669929_43_Kinetic%20Energy%20vs%20Interparticle%20Forces%20Why%20matter%20behaves%20differently.mp4' },
+      { url: 'https://bmzbbujw9kal.compat.objectstorage.ap-mumbai-1.oraclecloud.com/diksha-lms-bucket/68a56a75074e9_1755671157_43_Concept%20of%20interparticle%20space%20in%20matter.mp4' },
+    ],
+    voice_config: { language_preset: 'indian_english' },
+    auto_regenerate: true,
+    force_regenerate: false,
+  };
+
+  const openPodcast = (moduleName: string, showJoinConversation: boolean) => {
+    const fn = (window as any).__openPodcastFeature as undefined | ((args: any) => void);
+    fn?.({
+      moduleId: ingestPayload.module_id,
+      moduleName,
+      showJoinConversation,
+      ingestPayload,
+    });
+  };
+
+  const Pills = ({ moduleName }: { moduleName: string }) => (
     <div className="course-details__pills">
       <button type="button" className="course-details__pill">
         <span className="material-symbols-outlined">description</span> Summary
       </button>
-      <button type="button" className="course-details__pill">
+      <button type="button" className="course-details__pill" onClick={() => openPodcast(moduleName, false)}>
         <span className="material-symbols-outlined">podcasts</span> Podcast
       </button>
-      <button type="button" className="course-details__pill">
+      <button type="button" className="course-details__pill" onClick={() => openPodcast(moduleName, true)}>
         <span className="material-symbols-outlined">forum</span> Join the Conversation
       </button>
       <button type="button" className="course-details__pill">
@@ -70,14 +103,14 @@ const LessonsTab: React.FC = () => {
 
               {!isOpen && (
                 <div className="course-details__module-collapsed">
-                  <Pills />
+                  <Pills moduleName={mod.title} />
                 </div>
               )}
 
               {isOpen && (
                 <div className="course-details__module-body">
                   <div className="course-details__module-actions">
-                    <Pills />
+                    <Pills moduleName={mod.title} />
                   </div>
 
                   {mod.items.map((it, idx) => (
@@ -106,6 +139,8 @@ const LessonsTab: React.FC = () => {
           );
         })}
       </div>
+
+      <PodcastFeature ingestPayload={ingestPayload} />
     </div>
   );
 };
