@@ -71,7 +71,7 @@ const LessonsTab: React.FC = () => {
       <button
         type="button"
         className="course-details__pill"
-        onClick={() => navigate('/check-your-knowledge?id=760&section=3859')}
+        onClick={() => navigate('/check-your-knowledge')}
       >
         <span className="material-symbols-outlined">fact_check</span> Check your knowledge
       </button>

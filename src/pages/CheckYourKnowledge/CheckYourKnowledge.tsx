@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { generateMockTest, type MockTestGeneratePayload } from '../../services/mocktest';
+import { type MockTestGeneratePayload } from '../../services/mocktest';
 import './CheckYourKnowledge.scss';
 
 const STATIC_PAYLOAD: MockTestGeneratePayload = {
@@ -21,8 +21,8 @@ const CheckYourKnowledge: React.FC = () => {
   const [params] = useSearchParams();
 
   // carry legacy params for context (static for now)
-  const legacyCourseId = params.get('id') || '760';
-  const legacySectionId = params.get('section') || '3859';
+  // const legacyCourseId = params.get('id') || '760';
+  // const legacySectionId = params.get('section') || '3859';
 
   const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard' | 'mixed'>('easy');
   const [numQuestions, setNumQuestions] = useState<'5' | '10' | '20'>('5');
@@ -43,15 +43,11 @@ const CheckYourKnowledge: React.FC = () => {
   }, [difficulty, numQuestions]);
 
   const onStart = async () => {
-    const res = await generateMockTest(payload);
     sessionStorage.setItem(
       'mocktest:last',
       JSON.stringify({
-        legacyCourseId,
-        legacySectionId,
         payload,
         features,
-        res,
       }),
     );
     navigate('/chapter-mock-test');
@@ -69,7 +65,13 @@ const CheckYourKnowledge: React.FC = () => {
           </ol>
         </nav>
       </div>
-
+      
+      <div className="card-header d-flex justify-content-between align-items-center mb-3">
+        <h5 className="know-chapter-name">Chapter : <span  id="add-module-name">Chapter 1_Number Systems</span></h5>
+        <div className="text-end">
+          <button className="btn btn-primary px-4" onClick={() => void onStart()}>Start Test</button>
+        </div>
+      </div>
       <div className="cyk__grid">
         <div className="cyk__main">
           <div className="card cyk__card">
@@ -158,10 +160,6 @@ const CheckYourKnowledge: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
-
-          <div className="text-end mt-3">
-            <button className="btn btn-primary px-4" onClick={() => void onStart()}>Start Test</button>
           </div>
         </div>
       </div>
