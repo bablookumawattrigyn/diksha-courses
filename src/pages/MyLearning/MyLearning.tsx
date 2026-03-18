@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import CourseCard from '../../components/CourseCard';
 import FilterSidebar from '../../components/FilterSidebar';
 import FilterBadges from '../../components/FilterBadges';
 import './MyLearning.scss';
 
 const MyLearning: React.FC = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('ongoing');
   const [showFilter, setShowFilter] = useState(false);
   const [filters, setFilters] = useState({
@@ -190,7 +192,7 @@ const MyLearning: React.FC = () => {
       <h1>My Learning Journey</h1>
       <nav aria-label="breadcrumb mb-3">
         <ol className="breadcrumb">
-          <li className="breadcrumb-item"><a href="#">Home</a></li>
+          <li className="breadcrumb-item"><a href="/dashboard">Home</a></li>
           <li className="breadcrumb-item active" aria-current="page">My Learning Journey</li>
         </ol>
       </nav>
@@ -253,7 +255,7 @@ const MyLearning: React.FC = () => {
                     progress={course.progress}
                     showProgress={true}
                     showBreadcrumbs={false}
-                    onClick={() => console.log(`Clicked on ${course.title}`)}
+                    onClick={() => navigate(`/my-learning/${course.id}/about`, { state: { course } })}
                   />
                 </div>
               ))}
@@ -275,7 +277,7 @@ const MyLearning: React.FC = () => {
                     progress={course.progress}
                     showProgress={true}
                     showBreadcrumbs={false}
-                    onClick={() => console.log(`Clicked on ${course.title}`)}
+                    onClick={() => navigate(`/course-details/${course.id}/about`, { state: { course } })}
                   />
                 </div>
               ))}

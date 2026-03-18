@@ -9,10 +9,10 @@ body {
 .app-layout__content, .filter-sidebar__content {  
   a {
     font-weight: 600;
-    color: $primary-color !important;
+    color: $primary-color;
     &:hover {
-      color: $primary-hover-color !important;
-      text-decoration: none !important;
+      color: $primary-hover-color;
+      text-decoration: none;
     }
   }
 }
@@ -91,6 +91,7 @@ input, select, textarea {
   background-repeat: no-repeat;
   background-position: center;
   vertical-align: middle;
+  float: none !important;
 }
 
 /****** HEADER******/

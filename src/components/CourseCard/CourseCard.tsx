@@ -30,13 +30,12 @@ const CourseCard: React.FC<CourseCardProps> = ({
 }) => {
   const defaultImage = require('../../assets/images/img_default_logo_courses.png');
   const courseImage = image || defaultImage;
-  const isDefaultImage = !image;
 
   return (
     <div className="course-card card mb-3 p-3" onClick={onClick}>
       <img 
         src={courseImage} 
-        className={`card-img-top ${isDefaultImage ? 'card-img-top--default' : ''}`} 
+        className={`card-img-top card-img-top--default`} 
         alt={title} 
       />
       <div className="card-body px-0 pb-0">

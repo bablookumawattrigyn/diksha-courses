@@ -1,1 +1,72 @@
-// Modal styles
+.app-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.app-modal__dialog {
+  position: relative;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  overflow: hidden;
+}
+
+.app-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(243, 243, 243, 1);
+}
+
+.app-modal__title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2b2b2b;
+}
+
+.app-modal__close {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #6a6a6a;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  .material-symbols-outlined {
+    font-size: 18px;
+  }
+}
+
+.app-modal__body {
+  padding: 12px 14px;
+  overflow: auto;
+  max-height: calc(100vh - 170px);
+}
+
+.app-modal__footer {
+  padding: 12px 14px;
+  border-top: 1px solid rgba(243, 243, 243, 1);
+  display: flex;
+  justify-content: center;
+}

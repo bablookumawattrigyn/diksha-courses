@@ -2,10 +2,13 @@ import React, { useState } from 'react';
 import CourseCard from '../../components/CourseCard';
 import FilterSidebar from '../../components/FilterSidebar';
 import FilterBadges from '../../components/FilterBadges';
+import BatchDetailsModal, { type BatchDetailsCourse } from '../../components/BatchDetailsModal';
 import './ExploreCourses.scss';
 
 const ExploreCourses: React.FC = () => {
   const [showFilter, setShowFilter] = useState(false);
+  const [showBatchDetails, setShowBatchDetails] = useState(false);
+  const [selectedCourse, setSelectedCourse] = useState<BatchDetailsCourse | null>(null);
   const [sortBy, setSortBy] = useState('relevant');
   const [filters, setFilters] = useState({
     rating: null as number | null,
@@ -225,7 +228,7 @@ const ExploreCourses: React.FC = () => {
       <h1>Explore Courses</h1>
       <nav aria-label="breadcrumb mb-3">
         <ol className="breadcrumb">
-          <li className="breadcrumb-item"><a href="#">Home</a></li>
+          <li className="breadcrumb-item"><a href="/dashboard">Home</a></li>
           <li className="breadcrumb-item active" aria-current="page">Explore Courses</li>
         </ol>
       </nav>
@@ -289,11 +292,30 @@ const ExploreCourses: React.FC = () => {
               activities={course.activities}
               hours={course.hours}
               showProgress={false}
-              onClick={() => console.log(`Clicked on ${course.title}`)}
+              onClick={() => {
+                setSelectedCourse({
+                  id: course.id,
+                  title: course.title,
+                  description: course.description,
+                  modules: 14,
+                  durationHours: course.hours,
+                });
+                setShowBatchDetails(true);
+              }}
             />
           </div>
         ))}
       </div>
+
+      <BatchDetailsModal
+        open={showBatchDetails}
+        course={selectedCourse}
+        onClose={() => setShowBatchDetails(false)}
+        onEnroll={(c) => {
+          // later: move course to My Learning via API/store
+          console.log('Enroll clicked', c);
+        }}
+      />
     </div>
   </div>;
 };
