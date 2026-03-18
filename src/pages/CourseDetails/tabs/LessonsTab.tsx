@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import PodcastFeature, { type IngestPayload } from '../../../components/PodcastFeature';
 
 const LessonsTab: React.FC = () => {
+  const navigate = useNavigate();
   const modules = [
     {
       id: 'm1',
@@ -66,7 +68,11 @@ const LessonsTab: React.FC = () => {
       <button type="button" className="course-details__pill" onClick={() => openPodcast(moduleName, true)}>
         <span className="material-symbols-outlined">forum</span> Join the Conversation
       </button>
-      <button type="button" className="course-details__pill">
+      <button
+        type="button"
+        className="course-details__pill"
+        onClick={() => navigate('/check-your-knowledge?id=760&section=3859')}
+      >
         <span className="material-symbols-outlined">fact_check</span> Check your knowledge
       </button>
     </div>

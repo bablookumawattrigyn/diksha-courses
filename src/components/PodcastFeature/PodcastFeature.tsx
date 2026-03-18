@@ -63,7 +63,10 @@ const PodcastFeature: React.FC<Props> = ({ ingestPayload }) => {
             />
             <div className="podcast-popup__play-box">
               <h4 className="podcast-popup__module">{feature.chapterName}</h4>
-              <div className="podcast-popup__wave" id="podcastWaveform">
+              <div
+                className={`podcast-popup__wave${feature.isPodcastPlaying ? ' podcast-popup__wave--playing' : ''}`}
+                id="podcastWaveform"
+              >
                 {Array.from({ length: 25 }).map((_, i) => (
                   <span key={i} className="podcast-popup__bar" />
                 ))}
@@ -83,7 +86,7 @@ const PodcastFeature: React.FC<Props> = ({ ingestPayload }) => {
               {feature.showJoinConversation ? (
                 <button
                   type="button"
-                  className="btn podcast-popup__join"
+                  className={`btn podcast-popup__join podcast-popup__join--${feature.mode}`}
                   id="joinConversationBtn"
                   disabled={!feature.joinEnabled}
                   onClick={() => void feature.onJoinConversationClick()}

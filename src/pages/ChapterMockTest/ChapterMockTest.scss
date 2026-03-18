@@ -1,0 +1,96 @@
+@import '../../styles/variables';
+
+.cmt__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.cmt__chapter {
+  font-size: 12px;
+  color: #6a6a6a;
+}
+
+.cmt__timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cmt__progress {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.cmt__seg {
+  flex: 1;
+  height: 4px;
+  background: rgba(243, 243, 243, 1);
+  border-radius: 999px;
+}
+.cmt__seg--active {
+  background: rgba(164, 120, 100, 1);
+}
+
+.cmt__card {
+  border-radius: 12px;
+}
+
+.cmt__qtext {
+  margin: 10px 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cmt__hintbox {
+  background: rgba(255, 244, 235, 1);
+  border: 1px solid rgba(222, 204, 195, 1);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.cmt__choices {
+  display: grid;
+  gap: 10px;
+}
+
+.cmt__choice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid rgba(243, 243, 243, 1);
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.cmt__choice--sel {
+  border-color: rgba(164, 120, 100, 1);
+  background: rgba(253, 248, 247, 1);
+}
+
+.cmt__choiceText {
+  flex: 1;
+}
+
+.cmt__explain {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #4a4a4a;
+}
+
+.cmt__nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+

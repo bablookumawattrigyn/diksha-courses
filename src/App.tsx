@@ -5,6 +5,8 @@ import Dashboard from './pages/Dashboard';
 import MyLearning from './pages/MyLearning';
 import ExploreCourses from './pages/ExploreCourses';
 import CourseDetails from './pages/CourseDetails';
+import CheckYourKnowledge from './pages/CheckYourKnowledge/CheckYourKnowledge';
+import ChapterMockTest from './pages/ChapterMockTest/ChapterMockTest';
 import './App.scss';
 
 const CourseRedirect: React.FC = () => {
@@ -23,6 +25,8 @@ const App: React.FC = () => {
         {/* Back-compat route */}
         <Route path="course/:id" element={<CourseRedirect />} />
         <Route path="my-learning/:id/*" element={<CourseDetails />} />
+        <Route path="check-your-knowledge" element={<CheckYourKnowledge />} />
+        <Route path="chapter-mock-test" element={<ChapterMockTest />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>
     </Routes>
