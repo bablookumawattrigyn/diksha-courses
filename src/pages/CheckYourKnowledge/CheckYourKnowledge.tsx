@@ -43,11 +43,13 @@ const CheckYourKnowledge: React.FC = () => {
   }, [difficulty, numQuestions]);
 
   const onStart = async () => {
+    const returnTo = sessionStorage.getItem('mocktest:returnTo') || '/my-learning';
     sessionStorage.setItem(
       'mocktest:last',
       JSON.stringify({
         payload,
         features,
+        returnTo,
       }),
     );
     navigate('/chapter-mock-test');

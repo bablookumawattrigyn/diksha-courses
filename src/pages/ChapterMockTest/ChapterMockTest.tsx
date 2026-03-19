@@ -6,6 +6,7 @@ import './ChapterMockTest.scss';
 type Stored = {
   features: { showHints: boolean; showExplanation: boolean; showCorrectAnswer: boolean; untimed: boolean };
   payload: any;
+  returnTo?: string;
 };
 
 function formatTime(s: number) {
@@ -28,6 +29,7 @@ const ChapterMockTest: React.FC = () => {
 
   const features = stored?.features || { showHints: true, showExplanation: true, showCorrectAnswer: true, untimed: false };
   const payload = stored?.payload;
+  const returnTo = stored?.returnTo || '/my-learning';
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -119,6 +121,16 @@ const ChapterMockTest: React.FC = () => {
     });
     const scorePct = total ? Math.round((correct / total) * 100) : 0;
     sessionStorage.setItem(
+      'mocktest:attempt',
+      JSON.stringify({
+        topicName: 'Chapter 1_ Real Numbers',
+        questions,
+        answers,
+        showCorrectAnswer: !!features.showCorrectAnswer,
+        returnTo,
+      }),
+    );
+    sessionStorage.setItem(
       'mocktest:result',
       JSON.stringify({
         correct,
@@ -127,6 +139,7 @@ const ChapterMockTest: React.FC = () => {
         scorePct,
         total,
         topicName: 'Chapter 1_ Real Numbers',
+        returnTo,
       }),
     );
     navigate('/mock-test-submitted');
@@ -185,6 +198,7 @@ const ChapterMockTest: React.FC = () => {
                   reveal && selected === i && selected !== q.answer_index ? 'cmt__choice--wrong' : '',
                 ].join(' ')}
                 onClick={() => {
+                  if (selected !== null) return;
                   setAnswers(a => ({ ...a, [idx]: i }));
                   setRevealed(r => ({ ...r, [idx]: true }));
                 }}

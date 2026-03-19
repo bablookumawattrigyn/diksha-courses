@@ -8,6 +8,7 @@ import CourseDetails from './pages/CourseDetails';
 import CheckYourKnowledge from './pages/CheckYourKnowledge/CheckYourKnowledge';
 import ChapterMockTest from './pages/ChapterMockTest/ChapterMockTest';
 import MockTestSubmitted from './pages/MockTestSubmitted/MockTestSubmitted';
+import DetailedTestSummary from './pages/DetailedTestSummary/DetailedTestSummary';
 import './App.scss';
 
 const CourseRedirect: React.FC = () => {
@@ -29,6 +30,7 @@ const App: React.FC = () => {
         <Route path="check-your-knowledge" element={<CheckYourKnowledge />} />
         <Route path="chapter-mock-test" element={<ChapterMockTest />} />
         <Route path="mock-test-submitted" element={<MockTestSubmitted />} />
+        <Route path="detailed-test-summary" element={<DetailedTestSummary />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>
     </Routes>

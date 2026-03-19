@@ -9,6 +9,15 @@ type Result = {
   scorePct: number;
   total: number;
   topicName: string;
+  returnTo?: string;
+};
+
+type Attempt = {
+  returnTo?: string;
+};
+
+type Stored = {
+  returnTo?: string;
 };
 
 const MockTestSubmitted: React.FC = () => {
@@ -22,6 +31,41 @@ const MockTestSubmitted: React.FC = () => {
       return null;
     }
   }, []);
+
+  const returnTo = useMemo(() => {
+    const tryDecode = (v: string) => {
+      try {
+        return decodeURIComponent(v);
+      } catch {
+        return v;
+      }
+    };
+
+    const fromSession = sessionStorage.getItem('mocktest:returnTo') || undefined;
+    const rawAttempt = sessionStorage.getItem('mocktest:attempt');
+    const rawStored = sessionStorage.getItem('mocktest:last');
+
+    let fromAttempt: string | undefined;
+    let fromStored: string | undefined;
+
+    if (rawAttempt) {
+      try {
+        fromAttempt = (JSON.parse(rawAttempt) as Attempt)?.returnTo;
+      } catch {
+        // ignore
+      }
+    }
+    if (rawStored) {
+      try {
+        fromStored = (JSON.parse(rawStored) as Stored)?.returnTo;
+      } catch {
+        // ignore
+      }
+    }
+
+    const v = result?.returnTo || fromAttempt || fromStored || fromSession || '/my-learning';
+    return typeof v === 'string' ? tryDecode(v) : '/my-learning';
+  }, [result?.returnTo]);
 
   if (!result) {
     return (
@@ -65,15 +109,23 @@ const MockTestSubmitted: React.FC = () => {
               <div className="mts__summaryTitle">Detailed Test Summary</div>
               <div className="mts__summaryRow">
                 <span>Topic Name: {result.topicName}</span>
-                <a href="/chapter-mock-test" className="mts__view">View →</a>
+                <button type="button" className="mts__view" onClick={() => navigate('/detailed-test-summary')}>View →</button>
               </div>
               <div className="mts__summarySmall">{result.total} Questions</div>
             </div>
           </div>
 
           <div className="mts__actions">
-            <button className="btn btn-secondary px-4" onClick={() => navigate(-1)}>Return to lesson</button>
-            <button className="btn btn-primary px-4" onClick={() => navigate('/check-your-knowledge?id=760&section=3859')}>Take a New Test</button>
+            <button className="btn btn-secondary px-4" onClick={() => navigate(returnTo)}>Return to lesson</button>
+            <button
+              className="btn btn-primary px-4"
+              onClick={() => {
+                sessionStorage.setItem('mocktest:returnTo', returnTo);
+                navigate('/check-your-knowledge');
+              }}
+            >
+              Take a New Test
+            </button>
           </div>
         </div>
       </div>
