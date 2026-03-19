@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { type MockTestGeneratePayload } from '../../services/mocktest';
 import './CheckYourKnowledge.scss';
 
@@ -18,12 +18,6 @@ const STATIC_PAYLOAD: MockTestGeneratePayload = {
 
 const CheckYourKnowledge: React.FC = () => {
   const navigate = useNavigate();
-  const [params] = useSearchParams();
-
-  // carry legacy params for context (static for now)
-  // const legacyCourseId = params.get('id') || '760';
-  // const legacySectionId = params.get('section') || '3859';
-  void params;
 
   const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard' | 'mixed'>('easy');
   const [numQuestions, setNumQuestions] = useState<'5' | '10' | '20'>('5');
@@ -45,12 +39,14 @@ const CheckYourKnowledge: React.FC = () => {
 
   const onStart = async () => {
     const returnTo = sessionStorage.getItem('mocktest:returnTo') || '/my-learning';
+    const timeLimitSec = Number(numQuestions) * 120; // 2 minutes per question
     sessionStorage.setItem(
       'mocktest:last',
       JSON.stringify({
         payload,
         features,
         returnTo,
+        timeLimitSec,
       }),
     );
     navigate('/chapter-mock-test');
@@ -84,19 +80,22 @@ const CheckYourKnowledge: React.FC = () => {
                 <button type="button" className={`cyk__tile ${difficulty === 'easy' ? 'cyk__tile--active' : ''}`} onClick={() => setDifficulty('easy')}>
                   <div className="cyk__tile-title">Easy</div>
                   <div className="cyk__tile-sub">Basic Concepts</div>
-                  <span className="material-symbols-outlined cyk__check">{difficulty === 'easy' ? 'check_circle' : ''}</span>
+                  <span className="material-symbols-outlined cyk__check">check_circle</span>
                 </button>
                 <button type="button" className={`cyk__tile ${difficulty === 'medium' ? 'cyk__tile--active' : ''}`} onClick={() => setDifficulty('medium')}>
                   <div className="cyk__tile-title">Medium</div>
                   <div className="cyk__tile-sub">Intermediates</div>
+                  <span className="material-symbols-outlined cyk__check">check_circle</span>
                 </button>
                 <button type="button" className={`cyk__tile ${difficulty === 'hard' ? 'cyk__tile--active' : ''}`} onClick={() => setDifficulty('hard')}>
                   <div className="cyk__tile-title">Hard</div>
                   <div className="cyk__tile-sub">Challenging</div>
+                  <span className="material-symbols-outlined cyk__check">check_circle</span>
                 </button>
                 <button type="button" className={`cyk__tile ${difficulty === 'mixed' ? 'cyk__tile--active' : ''}`} onClick={() => setDifficulty('mixed')}>
                   <div className="cyk__tile-title">Mixed</div>
                   <div className="cyk__tile-sub">All Types</div>
+                  <span className="material-symbols-outlined cyk__check">check_circle</span>
                 </button>
               </div>
             </div>
@@ -147,8 +146,8 @@ const CheckYourKnowledge: React.FC = () => {
                   <div className="cyk__chk-sub">Display the correct answer when wrong</div>
                 </div>
               </label>
-              <label className="cyk__chk cyk__chk--disabled">
-                <input type="checkbox" checked={features.untimed} onChange={(e) => setFeatures(f => ({ ...f, untimed: e.target.checked }))} disabled />
+              <label className="cyk__chk">
+                <input type="checkbox" checked={features.untimed} onChange={(e) => setFeatures(f => ({ ...f, untimed: e.target.checked }))} />
                 <div>
                   <div className="cyk__chk-title">Make this an untimed test</div>
                   <div className="cyk__chk-sub">Without any countdown or automatic submission</div>
@@ -159,7 +158,7 @@ const CheckYourKnowledge: React.FC = () => {
                 <div className="cyk__summary-title">Summary</div>
                 <div className="cyk__summary-row">
                   <span>Difficulty</span>
-                  <strong>{difficulty}</strong>
+                  <strong className="text-capitalize">{difficulty}</strong>
                 </div>
               </div>
             </div>
