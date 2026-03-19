@@ -67,7 +67,7 @@ const PodcastFeature: React.FC<Props> = ({ ingestPayload }) => {
                 className={`podcast-popup__wave${feature.isPodcastPlaying ? ' podcast-popup__wave--playing' : ''}`}
                 id="podcastWaveform"
               >
-                {Array.from({ length: 25 }).map((_, i) => (
+                {Array.from({ length: 15 }).map((_, i) => (
                   <span key={i} className="podcast-popup__bar" />
                 ))}
               </div>

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import Modal from '../../components/Modal/Modal';
 import { generateMockTest, type MockTestQuestion } from '../../services/mocktest';
 import './ChapterMockTest.scss';
 
@@ -40,6 +41,7 @@ const ChapterMockTest: React.FC = () => {
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
   const [showHint, setShowHint] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(10 * 60);
+  const [showSubmitModal, setShowSubmitModal] = useState(false);
 
   useEffect(() => {
     let mounted = true;
@@ -73,6 +75,11 @@ const ChapterMockTest: React.FC = () => {
   const selected = answers[idx] ?? null;
   const reveal = !!revealed[idx] && features.showCorrectAnswer;
   const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const attemptedCount = useMemo(
+    () => questions.reduce((acc, _qq, i) => (answers[i] === null || answers[i] === undefined ? acc : acc + 1), 0),
+    [questions, answers],
+  );
+  const unattemptedCount = questions.length - attemptedCount;
 
   if (loading) {
     return (
@@ -156,17 +163,34 @@ const ChapterMockTest: React.FC = () => {
           <div className="cmt__timer">
             <span className="material-symbols-outlined">schedule</span>
             <span>{formatTime(secondsLeft)}</span>
-            <button className="btn btn-primary btn-sm px-3" onClick={submit}>Submit Test</button>
+            <button className="btn btn-primary btn-sm px-3" onClick={() => setShowSubmitModal(true)}>Submit Test</button>
           </div>
         ) : (
-          <button className="btn btn-primary btn-sm px-3" onClick={submit}>Submit Test</button>
+          <button className="btn btn-primary btn-sm px-3" onClick={() => setShowSubmitModal(true)}>Submit Test</button>
         )}
       </div>
 
       <div className="cmt__progress">
-        {questions.map((_, i) => (
-          <div key={i} className={`cmt__seg ${i <= idx ? 'cmt__seg--active' : ''}`} />
-        ))}
+        {questions.map((qq, i) => {
+          const a = answers[i];
+          const status = a === null || a === undefined ? 'na' : a === qq.answer_index ? 'ok' : 'bad';
+          return (
+            <button
+              key={i}
+              type="button"
+              aria-label={`Go to question ${i + 1}`}
+              className={[
+                'cmt__seg',
+                `cmt__seg--${status}`,
+                i === idx ? 'cmt__seg--current' : '',
+              ].join(' ')}
+              onClick={() => {
+                setIdx(i);
+                setShowHint(false);
+              }}
+            />
+          );
+        })}
       </div>
 
       <div className="card cmt__card">
@@ -231,6 +255,56 @@ const ChapterMockTest: React.FC = () => {
           Next &gt;
         </button>
       </div>
+
+      <Modal
+        open={showSubmitModal}
+        title="Submit Test"
+        onClose={() => setShowSubmitModal(false)}
+        width={980}
+        footer={(
+          <div className="cmt__submitActions">
+            <button
+              type="button"
+              className="btn btn-secondary px-4"
+              onClick={() => {
+                const firstUnattempted = questions.findIndex((_qq, i) => answers[i] === null || answers[i] === undefined);
+                if (firstUnattempted >= 0) {
+                  setIdx(firstUnattempted);
+                  setShowHint(false);
+                }
+                setShowSubmitModal(false);
+              }}
+              disabled={unattemptedCount === 0}
+            >
+              Jump to Un-attempted
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary px-4"
+              onClick={() => {
+                setShowSubmitModal(false);
+                submit();
+              }}
+            >
+              Yes, Submit
+            </button>
+          </div>
+        )}
+      >
+        <div className="cmt__submitText">
+          Are you sure you want to submit the test? You will not be able to attempt unanswered questions after submission.
+        </div>
+        <div className="cmt__submitStats">
+          <div className="cmt__submitStat cmt__submitStat--ok">
+            <div>Questions Attempted:</div>
+            <div className="cmt__submitNum">{attemptedCount}</div>
+          </div>
+          <div className="cmt__submitStat cmt__submitStat--na">
+            <div>Questions Not Attempted:</div>
+            <div className="cmt__submitNum">{unattemptedCount}</div>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };

@@ -5,10 +5,10 @@ import Dashboard from './pages/Dashboard';
 import MyLearning from './pages/MyLearning';
 import ExploreCourses from './pages/ExploreCourses';
 import CourseDetails from './pages/CourseDetails';
-import CheckYourKnowledge from './pages/CheckYourKnowledge/CheckYourKnowledge';
-import ChapterMockTest from './pages/ChapterMockTest/ChapterMockTest';
-import MockTestSubmitted from './pages/MockTestSubmitted/MockTestSubmitted';
-import DetailedTestSummary from './pages/DetailedTestSummary/DetailedTestSummary';
+import CheckYourKnowledge from './pages/MockTest/CheckYourKnowledge';
+import ChapterMockTest from './pages/MockTest/ChapterMockTest';
+import MockTestSubmitted from './pages/MockTest/MockTestSubmitted';
+import DetailedTestSummary from './pages/MockTest/DetailedTestSummary';
 import './App.scss';
 
 const CourseRedirect: React.FC = () => {

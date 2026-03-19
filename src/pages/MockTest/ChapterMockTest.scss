@@ -32,9 +32,24 @@
   height: 4px;
   background: rgba(243, 243, 243, 1);
   border-radius: 999px;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
-.cmt__seg--active {
-  background: rgba(164, 120, 100, 1);
+
+.cmt__seg--na {
+  background: rgba(243, 243, 243, 1);
+}
+.cmt__seg--ok {
+  background: rgba(0, 176, 80, 1);
+}
+.cmt__seg--bad {
+  background: rgba(239, 68, 68, 1);
+}
+
+.cmt__seg--current {
+  outline: 2px solid rgba(164, 120, 100, 0.35);
+  outline-offset: 2px;
 }
 
 .cmt__card {
@@ -147,5 +162,48 @@
   justify-content: center;
   gap: 12px;
   margin-top: 14px;
+}
+
+.cmt__submitText {
+  font-size: 12px;
+  color: #4a4a4a;
+}
+
+.cmt__submitStats {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 18px 6px 2px;
+}
+
+.cmt__submitStat {
+  min-width: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid rgba(243, 243, 243, 1);
+}
+
+.cmt__submitStat--ok {
+  background: rgba(236, 253, 245, 1);
+}
+
+.cmt__submitStat--na {
+  background: rgba(254, 242, 242, 1);
+}
+
+.cmt__submitNum {
+  font-size: 18px;
+  font-weight: 800;
+  margin-left: 10px;
+}
+
+.cmt__submitActions {
+  display: flex;
+  gap: 12px;
 }
 
