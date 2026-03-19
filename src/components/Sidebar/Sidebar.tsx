@@ -21,6 +21,14 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed = false }) => {
   ];
 
   const isActive = (path: string) => {
+    const myLearningAliases = new Set([
+      '/check-your-knowledge',
+      '/chapter-mock-test',
+      '/mock-test-submitted',
+      '/detailed-test-summary',
+    ]);
+
+    if (path === '/my-learning' && myLearningAliases.has(location.pathname)) return true;
     return location.pathname === path || location.pathname.startsWith(path + '/');
   };
 

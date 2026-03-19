@@ -1,0 +1,108 @@
+.dts {
+  padding: 18px 18px 40px;
+}
+
+.dts__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.dts__sub {
+  margin-top: 6px;
+  color: #3e3e3e;
+  font-weight: 600;
+}
+
+.dts__subSmall {
+  margin-top: 2px;
+  color: #7a7a7a;
+  font-size: 12px;
+}
+
+.dts__back {
+  white-space: nowrap;
+}
+
+.dts__list {
+  display: grid;
+  gap: 14px;
+}
+
+.dts__qcard .card-body {
+  padding: 16px;
+}
+
+.dts__qtitle {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.dts__choices {
+  display: grid;
+  gap: 10px;
+}
+
+.dts__choice {
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 12px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+}
+
+.dts__choice--sel {
+  background: #fff7ee;
+  border-color: #efd9c1;
+}
+
+.dts__choice--correct {
+  border-color: #32b97e;
+  background: #f2fffa;
+}
+
+.dts__choice--wrong {
+  border-color: #ef5a5a;
+  background: #fff4f4;
+}
+
+.dts__letter {
+  font-weight: 700;
+  color: #4a4a4a;
+  min-width: 34px;
+}
+
+.dts__text {
+  flex: 1;
+}
+
+.dts__icon {
+  font-size: 20px;
+}
+
+.dts__icon--ok {
+  color: #32b97e;
+}
+
+.dts__icon--bad {
+  color: #ef5a5a;
+}
+
+.dts__explain {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f7f7f7;
+  border: 1px solid #ededed;
+}
+
+.dts__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+

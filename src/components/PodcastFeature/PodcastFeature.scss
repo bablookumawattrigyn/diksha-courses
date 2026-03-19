@@ -111,10 +111,27 @@
 }
 
 .podcast-popup__bar {
-  width: 4px;
+  width: 3px;
   height: 10px;
   border-radius: 2px;
-  background: rgba(202, 107, 7, 0.55);
+  background: rgb(255 255 255 / 55%);
+}
+
+.podcast-popup__wave--playing .podcast-popup__bar {
+  animation: podcastWave 0.8s ease-in-out infinite;
+}
+
+.podcast-popup__wave--playing .podcast-popup__bar:nth-child(odd) {
+  animation-duration: 0.7s;
+}
+
+.podcast-popup__wave--playing .podcast-popup__bar:nth-child(3n) {
+  animation-duration: 0.9s;
+}
+
+@keyframes podcastWave {
+  0%, 100% { height: 6px; }
+  50% { height: 20px; }
 }
 
 .podcast-popup__controls {
@@ -161,6 +178,19 @@
     opacity: 0.6 !important;
     pointer-events: auto;
   }
+}
+
+/* Optional: distinct states, mirroring legacy classes */
+.podcast-popup__join--playing_intro,
+.podcast-popup__join--playing_answer {
+  /* keep same base pulse for now */
+}
+
+.podcast-popup__join--listening_waiting,
+.podcast-popup__join--listening_active {
+}
+
+.podcast-popup__join--processing {
 }
 
 .podcast-popup__status {
