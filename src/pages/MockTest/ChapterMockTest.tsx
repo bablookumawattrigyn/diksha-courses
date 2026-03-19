@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Modal from '../../components/Modal/Modal';
 import { generateMockTest, type MockTestQuestion } from '../../services/mocktest';
@@ -8,6 +8,7 @@ type Stored = {
   features: { showHints: boolean; showExplanation: boolean; showCorrectAnswer: boolean; untimed: boolean };
   payload: any;
   returnTo?: string;
+  timeLimitSec?: number;
 };
 
 function formatTime(s: number) {
@@ -31,6 +32,7 @@ const ChapterMockTest: React.FC = () => {
   const features = stored?.features || { showHints: true, showExplanation: true, showCorrectAnswer: true, untimed: false };
   const payload = stored?.payload;
   const returnTo = stored?.returnTo || '/my-learning';
+  const timeLimitSec = Number(stored?.timeLimitSec) > 0 ? Number(stored?.timeLimitSec) : 10 * 60;
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -40,8 +42,9 @@ const ChapterMockTest: React.FC = () => {
   const [answers, setAnswers] = useState<Record<number, number | null>>({});
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
   const [showHint, setShowHint] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(10 * 60);
+  const [secondsLeft, setSecondsLeft] = useState(timeLimitSec);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
+  const submittedRef = useRef(false);
 
   useEffect(() => {
     let mounted = true;
@@ -81,37 +84,9 @@ const ChapterMockTest: React.FC = () => {
   );
   const unattemptedCount = questions.length - attemptedCount;
 
-  if (loading) {
-    return (
-      <div className="cmt">
-        <div className="cmt__top">
-          <div>
-            <h1 className="mb-0">Check Your Knowledge</h1>
-            <div className="cmt__chapter">Chapter 1_ Number Systems</div>
-          </div>
-        </div>
-        <div className="card cmt__card">
-          <div className="card-body cmt__loading">
-            <div>Loading test...</div>
-            <div className="cmt__spinner" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (error || !questions.length) {
-    return (
-      <div className="cmt">
-        <h1>Check Your Knowledge</h1>
-        <div className="card">
-          <div className="card-body">{error || 'No questions loaded. Please go back and click Start Test.'}</div>
-        </div>
-      </div>
-    );
-  }
-
-  const submit = () => {
+  const submit = useCallback(() => {
+    if (submittedRef.current) return;
+    submittedRef.current = true;
     const total = questions.length;
     let correct = 0;
     let incorrect = 0;
@@ -150,7 +125,46 @@ const ChapterMockTest: React.FC = () => {
       }),
     );
     navigate('/mock-test-submitted');
-  };
+  }, [answers, features.showCorrectAnswer, navigate, questions, returnTo]);
+
+  useEffect(() => {
+    if (features.untimed) return;
+    if (loading || !!error || !questions.length) return;
+    if (secondsLeft === 0) {
+      setShowSubmitModal(false);
+      submit();
+    }
+  }, [error, features.untimed, loading, questions.length, secondsLeft, submit]);
+
+  if (loading) {
+    return (
+      <div className="cmt">
+        <div className="cmt__top">
+          <div>
+            <h1 className="mb-0">Check Your Knowledge</h1>
+            <div className="cmt__chapter">Chapter 1_ Number Systems</div>
+          </div>
+        </div>
+        <div className="card cmt__card">
+          <div className="card-body cmt__loading">
+            <div>Loading test...</div>
+            <div className="cmt__spinner" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !questions.length) {
+    return (
+      <div className="cmt">
+        <h1>Check Your Knowledge</h1>
+        <div className="card">
+          <div className="card-body">{error || 'No questions loaded. Please go back and click Start Test.'}</div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="cmt">
