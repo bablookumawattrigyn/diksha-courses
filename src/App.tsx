@@ -19,6 +19,7 @@ const CourseRedirect: React.FC = () => {
 const App: React.FC = () => {
   return (
     <Routes>
+      {/* <Route path="/" element={<RequireAuth><AppLayout /></RequireAuth>}> */}
       <Route path="/" element={<AppLayout />}>
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="dashboard" element={<Dashboard />} />

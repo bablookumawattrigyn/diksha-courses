@@ -84,11 +84,11 @@
   justify-content: center;
   cursor: pointer;
   color: $color-white;
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 
-.podcast-popup__body {
-  // padding: 0 12px 12px;
-}
 
 .podcast-popup__play-box {
   display: flex;
@@ -172,33 +172,28 @@
   padding: 6px 12px;
   background: $color-white;
   color: $color-black;
-  animation: pulse-listening 1.5s infinite;
+  &:hover {
+    background: $primary-color;
+  }
   &:disabled {
     cursor: not-allowed !important;
     opacity: 0.6 !important;
     pointer-events: auto;
   }
-}
-
-/* Optional: distinct states, mirroring legacy classes */
-.podcast-popup__join--playing_intro,
-.podcast-popup__join--playing_answer {
-  /* keep same base pulse for now */
-}
-
-.podcast-popup__join--listening_waiting,
-.podcast-popup__join--listening_active {
-}
-
-.podcast-popup__join--processing {
+  &--listening_waiting {
+    animation: pulse-listening 1.5s infinite;
+  }
 }
 
 .podcast-popup__status {
   text-align: center;
-  margin-top: 6px;
+  margin-top: 0;
   color: #666;
   font-size: 11px;
   min-height: 16px;
+  position: absolute;
+  bottom: -17px;
+  width: 100%;
 }
 
 .podcast-popup__progress {
@@ -206,12 +201,11 @@
   grid-template-columns: 40px 1fr 40px;
   gap: 8px;
   align-items: center;
-  margin-top: 8px;
+  margin-top: 0;
 }
 
 .podcast-popup__time {
   font-size: 11px;
-  color: #2b2b2b;
 }
 
 .podcast-popup__barwrap {

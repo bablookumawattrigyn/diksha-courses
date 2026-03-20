@@ -430,7 +430,7 @@ export function usePodcastFeature() {
           lastSpeechTimeRef.current = Date.now();
           hasSpokenRef.current = true;
           setMode('listening_active');
-          setQaStatusText('Listening... (auto-stops when you pause or stop speaking)');
+          setQaStatusText('Listening... (click on speak now button when you pause or stop speaking)');
         }
       };
       recognizer.recognized = (_s: any, e: any) => {

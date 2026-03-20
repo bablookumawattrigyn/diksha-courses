@@ -7,3 +7,12 @@
 
 // Import custom variables and globals
 @import './variables';
+
+// Hide Material Symbols ligature text until the font is ready.
+html:not(.ms-ready) .material-symbols-outlined {
+  display: none !important;
+}
+
+html.ms-ready .material-symbols-outlined {
+  display: inline-block;
+}
